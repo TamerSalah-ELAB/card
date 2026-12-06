@@ -2624,7 +2624,7 @@ const render = D => { window.__lastD = D;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg = k => `<svg viewBox="0 0 24 24" fill-rule="evenodd">${P[k]}</svg>`;
 const ext = h => /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '';
-const pretty = p => p.replace(/^\+20/, '0');
+const pretty = p => p.replace(/^\+20/, '0').replace(/^(01\d)(\d{4})(\d{4})$/, '$1 $2 $3').replace(/^(0\d)(\d{3})(\d{4})$/, '$1 $2 $3');
 const full = `${D.firstName} ${D.lastName}`.trim();
 
 $('name').textContent = full;
