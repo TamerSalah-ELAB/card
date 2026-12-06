@@ -101,6 +101,9 @@ h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--li
 .row b{display:block;font-size:11.5px;font-weight:600;color:var(--gold);letter-spacing:.8px}
 .row span.v{display:block;font-size:15.5px;font-weight:500;overflow-wrap:anywhere;margin-top:2px}
 .row .go{margin-inline-start:auto;color:var(--gold);opacity:.6;font-size:22px}
+.row .xt{display:inline-flex;align-items:center;gap:7px;margin-inline-start:14px;padding:3px 11px 3px 10px;border:1px solid rgba(212,175,55,.38);border-radius:999px;background:linear-gradient(180deg,rgba(212,175,55,.14),rgba(212,175,55,.04));font-size:13.5px;line-height:1.3;vertical-align:1px;white-space:nowrap}
+.row .xt i{font-style:normal;font-size:10px;font-weight:600;letter-spacing:1.1px;text-transform:uppercase;color:var(--gold)}
+html[dir=rtl] .row .xt i{letter-spacing:0;text-transform:none;font-size:12px}
 .foot{text-align:center;margin:34px 0 0;font-size:12px;letter-spacing:1px;color:rgba(244,241,232,.38)}
 .foot::before{content:'';display:block;width:46px;height:2px;margin:0 auto 12px;background:linear-gradient(90deg,var(--elabG) 0 50%,var(--elabR) 50%)}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:14px 18px max(16px,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--onyx) 50%,transparent)}
@@ -2617,7 +2620,7 @@ const applyLang = () => {
   $('name').textContent = AR.name; $('title').textContent = AR.title; $('tagline').textContent = AR.tagline; $('foot').textContent = AR.company;
   document.querySelectorAll('#actions, #info, h2, .bar, .sheet').forEach(trText); document.querySelectorAll('#actions .act').forEach(x => { const t = x.lastChild; if (t && t.nodeValue === 'الموقع الإلكتروني') t.nodeValue = 'الموقع'; });
   document.querySelectorAll('#info .row').forEach(r => { const b = r.querySelector('b'), v = r.querySelector('.v'); if (!b || !v) return;
-    if (b.textContent === AR.labels.Location) v.textContent = AR.address; else if (b.textContent === AR.labels.Directions) v.textContent = 'الطريق إلى مقر إيلاب'; else if (b.textContent === AR.labels.Company && v.textContent.includes('Extension')) { const [n, x] = v.textContent.split('  ·  Extension '); v.innerHTML = '<span dir="ltr">' + n + '</span>  ·  داخلي ' + x; } else v.classList.add('ltr'); });
+    if (b.textContent === AR.labels.Location) v.textContent = AR.address; else if (b.textContent === AR.labels.Directions) v.textContent = 'الطريق إلى مقر إيلاب'; else if (b.textContent === AR.labels.Company && v.textContent.includes('Extension')) { const [n, x] = v.textContent.split('  ·  Extension '); v.innerHTML = '<span dir="ltr">' + n + '</span><span class="xt"><i>داخلي</i>' + x + '</span>'; } else v.classList.add('ltr'); });
 };
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { LANG = b.dataset.l; try { localStorage.setItem('cardLang', LANG); } catch {} location.reload(); }));
 const render = D => { window.__lastD = D;
@@ -2665,6 +2668,7 @@ $('info').innerHTML = [
 
 /* vCard */ makeVcard(D, full);
 applyLang();
+if (LANG !== 'ar') document.querySelectorAll('#info .v').forEach(v => { if (v.textContent.includes('  ·  Extension ')) { const [n, x] = v.textContent.split('  ·  Extension '); v.innerHTML = '<span dir="ltr">' + n + '</span><span class="xt"><i>Extension</i>' + x + '</span>'; } });
 buildPhoto();
 typeTag();
 logoIn();
