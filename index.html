@@ -270,7 +270,7 @@ const DATA = {
   firstName: "Tamer",
   lastName:  "Salah",
   title:     "Assistant General Manager for Main Operating Systems, Information Technology",
-  company:   "ELAB – Egyptian Linear Alkyl Benzene",
+  company:   "Egyptian Linear Alkyl Benzene Company (ELAB)",
   photo:     "",          // ارفع صورتك جنب الملف باسم photo.jpg واكتب هنا "photo.jpg"
   logo:      "logo-emblem.svg",
   gallery:   "slide1.jpg,slide2.jpg",      // صور تتعرض ورا اللوجو، افصل بينها بفاصلة
@@ -282,7 +282,7 @@ const DATA = {
   fax:       "+2033426012",
   email:     "Tamer.Salah@elab-eg.com",
   website:   "https://www.elab-eg.com/",
-  address:   "Petroleum Street, Wadi El-Kamar Road, Merghem, Alexandria, Egypt",
+  address:   "Petroleum Street, Wadi El-Kamar, Merghem, Alexandria, Egypt",
   facebook:  "",          // مثال: "https://www.facebook.com/اسمك"
   instagram: ""           // مثال: "https://www.instagram.com/اسمك"
 };
@@ -2606,8 +2606,8 @@ const AR = {
   name: 'تامر صلاح',
   title: 'مدير عام مساعد نظم التشغيل الرئيسية – تكنولوجيا المعلومات',
   tagline: 'القيادةُ ليست منصبًا، بل أثرٌ يبقى. نصنعُ النجاحَ بالعرقِ والإتقانِ، ونمضي بيقينٍ أنّ اللهَ لا يُضيّعُ تعبَ المجتهدين. هذا عهدُنا: عملٌ لا يتوقف، وثقةٌ لا تهتز.',
-  address: 'شارع البترول، طريق وادي القمر، مرغم، الإسكندرية، مصر',
-  company: 'إيلاب – الشركة المصرية لإنتاج الألكيل بنزين الخطي',
+  address: 'شارع البترول، وادي القمر، مرغم، الإسكندرية، مصر',
+  company: 'الشركة المصرية لإنتاج الألكيل بنزين الخطي (إيلاب)',
   labels: { 'Call':'اتصال','WhatsApp':'واتساب','Email':'بريد إلكتروني','Website':'الموقع الإلكتروني','Mobile':'موبايل','Company':'الشركة','Fax':'الفاكس','Location':'العنوان','Facebook':'فيسبوك','Instagram':'إنستجرام','Directions':'الاتجاهات','Share':'مشاركة','Link copied':'تم نسخ الرابط','Contact Details':'بيانات الاتصال','Save Contact':'حفظ جهة الاتصال','Scan to connect':'امسح للتواصل','Close':'إغلاق','Download PNG':'تحميل الصورة' }
 };
 let LANG = 'en'; try { LANG = localStorage.getItem('cardLang') || ((navigator.language||'').startsWith('ar') ? 'ar' : 'en'); } catch {}
@@ -2661,8 +2661,7 @@ $('info').innerHTML = [
   D.fax         && ['fax',   'Fax',     pretty(D.fax),         'tel:' + D.fax],
   D.email       && ['mail',  'Email',   D.email,               'mailto:' + D.email],
   D.website     && ['web',   'Website', D.website.replace(/^https?:\/\//,'').replace(/\/$/,''), D.website],
-  D.address     && ['map',   'Location',D.address, 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(D.address)],
-  ['dir', 'Directions', 'Get directions to ELAB', 'https://www.google.com/maps/dir/?api=1&destination=31.1122519,29.854336&destination_place_id=ChIJyWXAE0bq9RQRkuN8BGM6-X0']
+  D.address     && ['map',   'Location',D.address, 'https://www.google.com/maps/dir/?api=1&destination=31.1122519,29.854336&destination_place_id=ChIJyWXAE0bq9RQRkuN8BGM6-X0']
 ].filter(Boolean).map(([k,l,v,h]) =>
   `<a class="row" href="${esc(h)}"${ext(h)}><span class="ic">${svg(k)}</span><span><b>${l}</b><span class="v">${esc(v)}</span></span><span class="go">›</span></a>`).join('');
 
@@ -2699,7 +2698,7 @@ vcard = ['BEGIN:VCARD','VERSION:3.0', `N:${v(D.lastName)};${v(D.firstName)};;;`,
   D.mobile && `TEL;TYPE=CELL:${D.mobile}`, D.officePhone && `TEL;TYPE=WORK,VOICE:${D.officePhone}${D.officeExt ? ',' + D.officeExt : ''}`, D.fax && `TEL;TYPE=WORK,FAX:${D.fax}`,
   D.email && `EMAIL;TYPE=WORK,INTERNET:${D.email}`, D.website && `URL:${D.website}`,
   D.facebook && `URL;TYPE=Facebook:${D.facebook}`, D.instagram && `URL;TYPE=Instagram:${D.instagram}`,
-  D.address && `ADR;TYPE=WORK:;;${v(D.address)};;;;`, 'END:VCARD'].filter(Boolean).join('\r\n');
+  D.address && (() => { const p = D.address.split(/,\s*/), c = p.pop(), t = p.pop(); return `ADR;TYPE=WORK:;;${v(p.join(', '))};${v(t)};;;${v(c)}`; })(), 'END:VCARD'].filter(Boolean).join('\r\n');
 };
 
 const download = (href, name) => { const a = document.createElement('a'); a.href = href; a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
